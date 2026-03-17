@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #aviso {
+            color: red;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        #aviso2 {
+            color: blueviolet;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        #formulario2 {
+            margin-top: 50px;
+        }
+
+        #formulario2 label {
+            display: inline-block;
+            width: 130px;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="procesa.php" method="post" onsubmit="return validarFormulario()">
+        <fieldset>
+            <legend>Pedido</legend>
+            <select name="producto" id="producto" onchange="cambiaImagen()">
+                <option value="1">Elija producto</option>
+                <option value="2">Ordenador</option>
+                <option value="3">Portatil</option>
+                <option value="4">Tablet</option>
+            </select>
+            <p> <img style="visibility: hidden" id="imagen" src="" alt="" width="200" height="200"></p>
+            <p> <label for="usuario">Usuario:</label>
+                <input type="text" name="usuario" id="usuario">
+            </p>
+            <p>
+                <input type="checkbox" name="check" id="check">
+                <label for="check">He leído y acepto las condiciones. </label>
+            </p>
+            <input type="submit" value="Enviar">
+        </fieldset>
+    </form>
+    <h3 id="aviso"></h3>
+    <form id="formulario2" action="procesa.php" method="get" onsubmit="return validarFormulario2()">
+        <fieldset>
+            <legend>Solicitud de préstamos</legend>
+            <p><label for="name">Nombre:</label>
+                <input type="text" name="name" id="name">
+            </p>
+            <p><label for="importe">Importe a solicitar:</label>
+                <input type="number" name="importe" id="importe">
+            </p>
+            <p><label for="edad">Edad:</label>
+                <input type="number" name="edad" id="edad">
+            </p>
+            <p><label for="select">Tipo de préstamo:</label>
+                <select name="select" id="select">
+                    <option value="0">Elija una opción</option>
+                    <option value="1">Activo</option>
+                    <option value="2">Desempleado</option>
+                    <option value="3">Jubilado</option>
+                </select>
+            </p>
+            <input type="submit" value="Enviar">
+        </fieldset>
+    </form>
+    <h3 id="aviso2"></h3>
+    <script>
+        function cambiaImagen() {
+            var producto = document.getElementById("producto");
+            var imagen = document.getElementById("imagen");
+            imagen.style.visibility = "visible";
+            if (producto.value == "2") {
+                imagen.src = "ordenador.jpg"
+            }
+            if (producto.value == "3") {
+                imagen.src = "portatil.jpg"
+            }
+            if (producto.value == "4") {
+                imagen.src = "tablet.jpg"
+            }
+            if (producto.value == "1") {
+                imagen.src = ""
+                imagen.style.visibility = "hidden";
+            }
+
+        }
+        function validarFormulario() {
+            var aviso = document.getElementById("aviso");
+            var producto = document.getElementById('producto');
+            var usuario = document.getElementById('usuario');
+            var check = document.getElementById('check');
+
+            if (producto.value == "1") {
+                aviso.innerHTML = "**Debe seleccionar un producto**";
+                producto.focus();
+                return false;
+            } else if (usuario.value.length < 5) {
+                aviso.innerHTML = "**El nombre del usuario no puede tener menos de 5 caracteres**";
+                usuario.focus();
+                return false;
+            } else if (check.checked == false) {
+                aviso.innerHTML = "**Debe aceptar las condiciones**";
+                check.focus();
+                return false;
+            }
+            return true;
+        }
+
+
+        /********************************************** EJERCICIO 2 ******************************************************/
+
+        function validarFormulario2() {
+            var aviso2 = document.getElementById("aviso2");
+            var name = document.getElementById('name');
+            var importe = document.getElementById('importe');
+            var edad = document.getElementById('edad');
+            var select = document.getElementById('select');
+
+            if (name.value.length == 0) {
+                aviso2.innerHTML = "**El nombre no puede estar vacío**";
+                name.focus();
+                return false;
+            } else if (importe.value <= 10000) {
+                aviso2.innerHTML = "**El importe a solicitar debe ser mayor a 10000 Euros**";
+                importe.focus();
+                return false;
+            } else if (edad.value > 65) {
+                aviso2.innerHTML = "**La edad debe ser menor de 65 años**";
+                edad.focus();
+                return false;
+            } else if (select.value == "0") {
+                aviso2.innerHTML = "**Debe seleccionar una situación laboral**";
+                select.focus();
+                return false;
+            }
+            return true;
+        }
+
+    </script>
+</body>
+
+</html>
